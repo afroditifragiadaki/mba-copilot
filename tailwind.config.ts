@@ -5,6 +5,10 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  // Dark mode is turned on by adding a `dark` class to <html> (see the theme
+  // toggle in app/page.tsx). The actual dark colors live in app/globals.css as
+  // one central override block, so no component markup needs `dark:` variants.
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {

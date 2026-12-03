@@ -12,6 +12,70 @@ body {
   background: var(--background);
 }
 
+/* ---------------------------------------------------------------------------
+   Dark mode.
+
+   The whole UI is written with light-theme Tailwind utilities (bg-white,
+   text-slate-800, border-slate-200, …). Rather than add a `dark:` variant to
+   every element across the app, we remap just those neutral utilities once,
+   here, under the `.dark` class that the header's theme toggle puts on <html>.
+   Brand colors (columbia blue, red/green/amber states) are left alone; only
+   the very light blue tints are softened so they don't glow on a dark page.
+   This keeps dark mode in one reviewable place and easy to revert.
+--------------------------------------------------------------------------- */
+.dark {
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  color-scheme: dark;
+}
+
+/* Surfaces */
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-white\/50 { background-color: rgba(30, 41, 59, 0.5) !important; }
+.dark .bg-slate-50 { background-color: #0f172a !important; }
+.dark .bg-slate-100 { background-color: #1e293b !important; }
+.dark .bg-slate-200 { background-color: #334155 !important; }
+.dark .bg-slate-300 { background-color: #475569 !important; }
+.dark .from-slate-50 { --tw-gradient-from: #0f172a var(--tw-gradient-from-position) !important; }
+.dark .to-slate-100 { --tw-gradient-to: #1e293b var(--tw-gradient-to-position) !important; }
+
+/* Hovers that reveal a light surface */
+.dark .hover\:bg-slate-50:hover { background-color: #1e293b !important; }
+.dark .hover\:bg-slate-100:hover { background-color: #334155 !important; }
+.dark .hover\:bg-slate-200:hover { background-color: #475569 !important; }
+
+/* Text */
+.dark .text-slate-800 { color: #f1f5f9 !important; }
+.dark .text-slate-700 { color: #e2e8f0 !important; }
+.dark .text-slate-600 { color: #cbd5e1 !important; }
+.dark .text-slate-500 { color: #94a3b8 !important; }
+.dark .text-slate-400 { color: #64748b !important; }
+
+/* Borders & dividers */
+.dark .border-slate-100 { border-color: #1e293b !important; }
+.dark .border-slate-200 { border-color: #334155 !important; }
+.dark .border-slate-300 { border-color: #475569 !important; }
+.dark .border-slate-400 { border-color: #64748b !important; }
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b !important; }
+
+/* Soften the light-blue and light-red tints used for hover/selected states */
+.dark .bg-columbia-50 { background-color: rgba(12, 135, 242, 0.12) !important; }
+.dark .bg-columbia-100 { background-color: rgba(12, 135, 242, 0.22) !important; }
+.dark .hover\:bg-columbia-50:hover { background-color: rgba(12, 135, 242, 0.15) !important; }
+.dark .hover\:bg-columbia-100:hover { background-color: rgba(12, 135, 242, 0.25) !important; }
+.dark .bg-blue-50\/50 { background-color: rgba(12, 135, 242, 0.1) !important; }
+.dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.12) !important; }
+.dark .hover\:bg-red-50:hover { background-color: rgba(239, 68, 68, 0.18) !important; }
+.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12) !important; }
+
+/* Markdown code blocks (these come from @apply, so target them directly) */
+.dark .markdown-content code { background-color: #334155; }
+.dark .markdown-content blockquote { border-color: #475569; color: #94a3b8; }
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar-thumb { background-color: #475569; }
+.dark ::-webkit-scrollbar-thumb:hover { background-color: #64748b; }
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
